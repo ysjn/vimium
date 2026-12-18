@@ -1,3 +1,32 @@
+# ysjn/vimium (Personal Fork)
+
+[philc/vimium](https://github.com/philc/vimium) の個人フォークです。
+
+## カスタム内容
+
+- **Tab Group 対応**（[philc/vimium#4858](https://github.com/philc/vimium/pull/4858) を適用）
+  - 折りたたまれたタブグループをタブ移動（`J` / `K` / `gt` / `gT` / `g0` / `g$`）時にスキップ
+  - タブグループ操作コマンドを追加:
+    - `zc` (`collapseTabGroup`): 現在のタブグループを折りたたむ
+    - `zj` (`previousTabGroup`): 前のタブグループへ移動
+    - `zk` (`nextTabGroup`): 次のタブグループへ移動
+
+## Upstream への追従方法
+
+```bash
+# 初回のみ upstream を登録
+git remote add upstream https://github.com/philc/vimium.git
+
+# upstream の最新に rebase して push
+git fetch upstream
+git rebase upstream/master
+git push --force-with-lease origin master
+```
+
+更新後は `chrome://extensions/` で Vimium をリロードして反映します。
+
+---
+
 # Vimium - The Hacker's Browser
 
 Vimium is a browser extension that provides keyboard-based navigation and control of the web in the
